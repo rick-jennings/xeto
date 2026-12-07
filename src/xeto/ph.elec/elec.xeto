@@ -13,8 +13,17 @@
 // Sensor for electricity
 ElecSensor : NumberPoint & SensorPoint <abstract> { elec }
 
+// Sensor for AC electricity
+ElecAcSensor : ElecSensor <abstract> { ac }
+
+// Sensor for DC electricity
+ElecDcSensor : ElecSensor <abstract> { dc }
+
 // Command for electricity
 ElecCmd : NumberPoint & CmdPoint <abstract> { elec }
+
+// Command for AC electricity
+ElecAcCmd : ElecCmd <abstract> { ac }
 
 // Setpoint for electricity
 ElecSp : NumberPoint & SpPoint <abstract> { elec }
@@ -22,16 +31,19 @@ ElecSp : NumberPoint & SpPoint <abstract> { elec }
 // Max setpoint for electricity
 ElecMaxSp : ElecSp <abstract> { max }
 
-//////////////////////////////////////////////////////////////////////////
-// Current
-//////////////////////////////////////////////////////////////////////////
+// Max setpoint for AC electricity
+ElecAcMaxSp : ElecMaxSp <abstract> { ac }
 
-// Sensor for electric current
-ElecCurrentSensor : ElecSensor <abstract> { current }
+// Max setpoint for DC electricity
+ElecDcMaxSp : ElecMaxSp <abstract> { dc }
+
+//////////////////////////////////////////////////////////////////////////
+// AC Current
+//////////////////////////////////////////////////////////////////////////
 
 // Sensor for AC electric current
-ElecAcCurrentSensor : ElecCurrentSensor <abstract> {
-  ac
+ElecAcCurrentSensor : ElecAcSensor <abstract> {
+  current
   elecSpectralScope: ElecSpectralScope?
   elecHarmonicOrder: Int? <minVal: 2>
   elecLocation: ElecLocation
@@ -75,42 +87,39 @@ ElecAcQualityCurrentSensor : ElecAcCurrentSensor {
   unit: Unit <invariant> "%"
 }
 
-// Sensor for DC electric current
-ElecDcCurrentSensor : ElecCurrentSensor {
-  dc
+// Max setpoint for RMS of AC electric current
+ElecAcCurrentMaxSp : ElecAcMaxSp {
+  current
+  magnitude
+  rootMeanSquare
   unit: Unit <quantity:"electricCurrent"> "A"
+  elecLocation: ElecLocation
 }
 
-// Max setpoint for electric current
-ElecCurrentMaxSp : ElecMaxSp <abstract> {
+//////////////////////////////////////////////////////////////////////////
+// DC Current
+//////////////////////////////////////////////////////////////////////////
+
+// Sensor for DC electric current
+ElecDcCurrentSensor : ElecDcSensor {
   current
   unit: Unit <quantity:"electricCurrent"> "A"
 }
 
-// Max setpoint for RMS of AC electric current
-ElecAcCurrentMaxSp : ElecCurrentMaxSp {
-  ac
-  magnitude
-  rootMeanSquare
-  elecLocation: ElecLocation
-}
-
 // Max setpoint for DC electric current
-ElecDcCurrentMaxSp : ElecCurrentMaxSp { dc }
-
-//////////////////////////////////////////////////////////////////////////
-// Energy
-//////////////////////////////////////////////////////////////////////////
-
-// Sensor for electric energy
-ElecEnergySensor : ElecSensor <abstract> {
-  energy
-  elecDirection: ElecDirection
+ElecDcCurrentMaxSp : ElecDcMaxSp {
+  current
+  unit: Unit <quantity:"electricCurrent"> "A"
 }
+
+//////////////////////////////////////////////////////////////////////////
+// AC Energy
+//////////////////////////////////////////////////////////////////////////
 
 // Sensor for AC electric energy
-ElecAcEnergySensor : ElecEnergySensor <abstract> {
-  ac
+ElecAcEnergySensor : ElecAcSensor <abstract> {
+  energy
+  elecDirection: ElecDirection
   elecPowerQuantity: ElecPowerQuantity
   elecLocation: ElecLocation
 }
@@ -133,54 +142,53 @@ ElecAcApparentEnergySensor : ElecAcEnergySensor {
   unit: Unit <quantity:"apparentEnergy"> "kVAh"
 }
 
+//////////////////////////////////////////////////////////////////////////
+// DC Energy
+//////////////////////////////////////////////////////////////////////////
+
 // Sensor for DC electric energy
-ElecDcEnergySensor : ElecEnergySensor {
-  dc
+ElecDcEnergySensor : ElecDcSensor {
+  energy
+  elecDirection: ElecDirection
   unit: Unit <quantity:"energy"> "kWh"
 }
 
 //////////////////////////////////////////////////////////////////////////
-// Frequency
+// AC Frequency
 //////////////////////////////////////////////////////////////////////////
 
 // Sensor for AC electric frequency
-ElecAcFreqSensor : ElecSensor {
+ElecAcFreqSensor : ElecAcSensor {
   freq
   unit: "Hz"
-  ac
 }
 
 // Command for AC electric frequency
-ElecAcFreqCmd : ElecCmd {
+ElecAcFreqCmd : ElecAcCmd {
   freq
   unit: "Hz"
-  ac
 }
 
 //////////////////////////////////////////////////////////////////////////
-// Power Factor
+// AC Power Factor
 //////////////////////////////////////////////////////////////////////////
 
 // Sensor for AC electric power factor
-ElecAcPfSensor : ElecSensor {
+ElecAcPfSensor : ElecAcSensor {
   pf
   unit: Unit <invariant> "pf"
-  ac
   elecPfScope: ElecPfScope?
   elecPfStandard: ElecPfStandard?
   elecLocation: ElecLocation
 }
 
 //////////////////////////////////////////////////////////////////////////
-// Power
+// AC Power
 //////////////////////////////////////////////////////////////////////////
 
-// Sensor for electric power
-ElecPowerSensor : ElecSensor <abstract> { power }
-
 // Sensor for AC electric power
-ElecAcPowerSensor : ElecPowerSensor <abstract> {
-  ac
+ElecAcPowerSensor : ElecAcSensor <abstract> {
+  power
   elecLocation: ElecLocation
   elecPowerQuantity: ElecPowerQuantity
 }
@@ -237,26 +245,9 @@ ElecAcApparentDemandSensor : ElecAcPowerSensor {
   demand
 }
 
-// Sensor for DC electric power
-ElecDcPowerSensor : ElecPowerSensor {
-  dc
-  unit: Unit <quantity:"power"> "kW"
-  elecDirection: ElecDirection
-}
-
-// Max setpoint for electric power
-ElecPowerMaxSp : ElecMaxSp <abstract> { power }
-
-// Max setpoint for DC electric power
-ElecDcPowerMaxSp : ElecPowerMaxSp {
-  dc
-  unit: Unit <quantity:"power"> "kW"
-  elecDirection: ElecDirection
-}
-
 // Max setpoint for AC electric power
-ElecAcPowerMaxSp : ElecPowerMaxSp <abstract> {
-  ac
+ElecAcPowerMaxSp : ElecAcMaxSp <abstract> {
+  power
   elecLocation: ElecLocation
   elecDirection: ElecDirection
   elecPowerQuantity: ElecPowerQuantity
@@ -278,26 +269,40 @@ ElecAcActiveDemandMaxSp : ElecAcPowerMaxSp {
 }
 
 //////////////////////////////////////////////////////////////////////////
-// State of Charge
+// DC Power
+//////////////////////////////////////////////////////////////////////////
+
+// Sensor for DC electric power
+ElecDcPowerSensor : ElecDcSensor {
+  power
+  unit: Unit <quantity:"power"> "kW"
+  elecDirection: ElecDirection
+}
+
+// Max setpoint for DC electric power
+ElecDcPowerMaxSp : ElecDcMaxSp {
+  power
+  unit: Unit <quantity:"power"> "kW"
+  elecDirection: ElecDirection
+}
+
+//////////////////////////////////////////////////////////////////////////
+// DC State of Charge
 //////////////////////////////////////////////////////////////////////////
 
 // Sensor for DC electric state of charge
-ElecDcStateOfChargeSensor : ElecSensor {
-  dc
+ElecDcStateOfChargeSensor : ElecDcSensor {
   stateOfCharge
   unit: Unit <invariant> "%"
 }
 
 //////////////////////////////////////////////////////////////////////////
-// Voltage
+// AC Voltage
 //////////////////////////////////////////////////////////////////////////
 
-// Sensor for electric voltage
-ElecVoltageSensor : ElecSensor <abstract> { voltage }
-
 // Sensor for AC electric voltage
-ElecAcVoltageSensor : ElecVoltageSensor <abstract> {
-  ac
+ElecAcVoltageSensor : ElecAcSensor <abstract> {
+  voltage
   elecSpectralScope: ElecSpectralScope?
   elecHarmonicOrder: Int? <minVal: 2>
   elecLocation: ElecLocation
@@ -332,5 +337,12 @@ ElecAcQualityVoltageSensor : ElecAcVoltageSensor {
   unit: Unit <invariant> "%"
 }
 
+//////////////////////////////////////////////////////////////////////////
+// DC Voltage
+//////////////////////////////////////////////////////////////////////////
+
 // Sensor for DC electric voltage
-ElecDcVoltageSensor : ElecVoltageSensor { dc }
+ElecDcVoltageSensor : ElecDcSensor {
+  voltage
+  unit: Unit <quantity:"electricPotential"> "V"
+}
