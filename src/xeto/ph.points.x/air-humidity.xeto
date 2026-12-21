@@ -20,7 +20,9 @@ DischargeAirHumiditySp : DuctAirHumiditySp <sugar> { discharge }
 // Outdoor
 //////////////////////////////////////////////////////////////////////////
 
-// Sensor for relative humidity in outside duct
+// Sensor for relative humidity in outside duct.
+// For outdoor air not in a duct, such as from a weather station,
+// use [ph.points::AtmosphericAirHumiditySensor].
 OutsideAirHumiditySensor : DuctAirHumiditySensor <sugar> { outside }
 
 // Setpoint for relative humidity in outside duct

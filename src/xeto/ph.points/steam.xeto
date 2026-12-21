@@ -13,12 +13,14 @@
 // Sensor for mass flow of steam
 SteamMassFlowSensor : FluidMassFlowSensor {
   steam
+  pointSubject: Steam
   unit: Unit "lb/h"
 }
 
 // Setpoint for mass flow of steam
 SteamMassFlowSp : FluidMassFlowSp {
   steam
+  pointSubject: Steam
   unit: Unit "lb/h"
 }
 
@@ -29,12 +31,14 @@ SteamMassFlowSp : FluidMassFlowSp {
 // Sensor for steam pressure
 SteamPressureSensor : FluidPressureSensor {
   steam
+  pointSubject: Steam
   unit: Unit "psi"
 }
 
 // Setpoint for steam pressure
 SteamPressureSp : FluidPressureSp {
   steam
+  pointSubject: Steam
   unit: Unit "psi"
 }
 
@@ -43,7 +47,13 @@ SteamPressureSp : FluidPressureSp {
 //////////////////////////////////////////////////////////////////////////
 
 // Sensor for steam temperature
-SteamTempSensor : FluidTempSensor { steam }
+SteamTempSensor : FluidTempSensor {
+  steam
+  pointSubject: Steam
+}
 
 // Setpoint for steam temperature
-SteamTempSp : FluidTempSp { steam }
+SteamTempSp : FluidTempSp {
+  steam
+  pointSubject: Steam
+}

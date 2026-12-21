@@ -86,7 +86,12 @@ PhEntity: Entity <abstract> {
   // Attributes often represent nameplate data or design/rated data.
   *attr: Marker
 
-  // Related to the atmosphere of the earth
+  // Located in the open atmosphere of the earth, such as outdoor air
+  // observed by a weather station.  Applied where the same measurement
+  // is also made elsewhere, such as air temp in a duct or zone; not
+  // applied to inherently atmospheric measurements such as wind speed
+  // or precipitation.  Compare [ph::PhEntity.outside], which is a duct
+  // of outside air.
   *atmospheric: Marker
 
   // Average; central or typical value; median
@@ -94,9 +99,6 @@ PhEntity: Entity <abstract> {
 
   // ASHRAE building automation and control protocol
   *bacnet: Marker
-
-  // Relating atmospheric pressure
-  *barometric: Marker
 
   // Base URI for normalizing relative URIs
   *baseUri: Uri
@@ -1572,18 +1574,16 @@ PhEntity: Entity <abstract> {
   // or a harmonic.
   *waveform: Marker
 
-  // Point is an observation from a weather station.
-  // See [ph.doc::Weather#points] chapter.
-  *weather: Marker
-
   // Enumeration of weather conditions
   *weatherCond: Marker
 
-  // Logical weather station and its measurement points.
-  // See [ph.doc::Weather#stations] chapter.
+  // Logical weather station.  Its observation points reference it with
+  // [ph::PhEntity.weatherStationRef].  See [ph.doc::Weather#stations] chapter.
   *weatherStation: Marker
 
-  // Reference to weather station for to use this entity
+  // Reference to a weather station.  On a site, the station to use
+  // for its weather data.  On a point, the station that observes it;
+  // see [ph.doc::Weather#points] chapter.
   *weatherStationRef: Ref <of:WeatherStation>
 
   // Weight of the asset

@@ -13,12 +13,14 @@
 // Sensor for volumetric flow of water
 WaterFlowSensor : FluidVolumetricFlowSensor {
   water
+  pointSubject: Water
   unit: Unit "gal/min"
 }
 
 // Setpoint for volumetric flow of water
 WaterFlowSp : FluidVolumetricFlowSp {
   water
+  pointSubject: Water
   unit: Unit "gal/min"
 }
 
@@ -39,12 +41,14 @@ PipeWaterFlowSp : WaterFlowSp {
 // Sensor for water pressure
 WaterPressureSensor : FluidPressureSensor {
   water
+  pointSubject: Water
   unit: Unit "psi"
 }
 
 // Setpoint for water pressure
 WaterPressureSp : FluidPressureSp {
   water
+  pointSubject: Water
   unit: Unit "psi"
 }
 
@@ -63,10 +67,16 @@ PipeWaterPressureSp : WaterPressureSp {
 //////////////////////////////////////////////////////////////////////////
 
 // Sensor for water temperature
-WaterTempSensor : FluidTempSensor { water }
+WaterTempSensor : FluidTempSensor {
+  water
+  pointSubject: Water
+}
 
 // Setpoint for water temperature
-WaterTempSp : FluidTempSp { water }
+WaterTempSp : FluidTempSp {
+  water
+  pointSubject: Water
+}
 
 // Sensor for water temperature in a pipe
 PipeWaterTempSensor : WaterTempSensor {
@@ -85,6 +95,7 @@ PipeWaterTempSp : WaterTempSp {
 // Point associated with volumetric consumption of water
 WaterVolumePoint : FluidVolumePoint <abstract> {
   water
+  pointSubject: Water
   unit: Unit "gal"
 }
 

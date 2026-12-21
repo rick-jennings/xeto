@@ -50,6 +50,8 @@ MixedAirTempSp : DuctAirTempSp <sugar> { mixed }
 
 // Sensor for drybulb air temperature of outside duct.
 // Used when there is one duct for both minimum fresh air and economizing.
+// For outdoor air not in a duct, such as from a weather station,
+// use [ph.points::AtmosphericAirTempSensor].
 OutsideAirTempSensor : DuctAirTempSensor <sugar> { outside }
 
 //////////////////////////////////////////////////////////////////////////

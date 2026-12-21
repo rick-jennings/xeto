@@ -222,9 +222,6 @@ Precipitation: Quantity { precipitation }
 // Measure of force applied
 Pressure: Quantity { pressure }
 
-// Barometric pressure exerted by the weight of the atmosphere
-AtmosphericPressure: Pressure { atmospheric }
-
 // Distance per unit time
 Speed: Quantity { speed }
 

@@ -6,108 +6,81 @@
 //   16 Jan 2024  Brian Frank  Creation
 //
 
-// Weather observation point
-WeatherPoint : Point & SensorPoint <abstract> {
-  weather
-  weatherStationRef: Ref
-}
+// Weather condition measurements.  These specs say what is measured,
+// not where it comes from: a point observed by a weather station also
+// has [ph::PhEntity.weatherStationRef].  See [ph.doc::Weather#points] chapter.
 
-// Weather enumeration for condition such as clear, cloudy, rain, etc
-WeatherCondPoint : WeatherPoint & EnumPoint {
-  weatherCond
-  enum: Obj <val:WeatherCondEnum>
-}
+//////////////////////////////////////////////////////////////////////////
+// Conditions
+//////////////////////////////////////////////////////////////////////////
 
-// Weather boolean point that is true between sunrise and sunset
-WeatherDaytimePoint : WeatherPoint & BoolPoint {
-  daytime
-  enum: Obj <val:WeatherDaytimeEnum>
-}
-
-// Numeric weather observation point
-WeatherNumberPoint : WeatherPoint & NumberPoint <abstract> {
-}
-
-// Dry bulb weather temperature
-WeatherTempPoint : WeatherNumberPoint {
-  temp
-  unit: Unit <quantity:"temperature"> "°F"
-}
-
-// Wet bulb weather temperature
-WeatherWetbulbPoint : WeatherNumberPoint {
-  wetBulb
-  unit: Unit <quantity:"temperature"> "°F"
-}
-
-// Apparent weather temperature considering humidity, wind
-// chill, and heat index
-WeatherFeelsLikePoint : WeatherNumberPoint {
-  feelsLike
-  unit: Unit <quantity:"temperature"> "°F"
-}
-
-// Weather dew point temperature at which water vapor will form dew
-WeatherDewPointPoint : WeatherNumberPoint {
-  dewPoint
-  unit: Unit <quantity:"temperature"> "°F"
-}
-
-// Weather percent relative humidity
-WeatherHumidityPoint : WeatherNumberPoint {
-  humidity
-  unit: Unit <invariant> "%RH"
-}
-
-// Weather enthalpy is sum of heat energy in the dry air and water vapor
-WeatherEnthalpyPoint : WeatherNumberPoint {
-  enthalpy
-  unit: Unit <quantity:"specificEnthalpy"> "BTU/lb"
-}
-
-// Weather barometric pressure in millibar or inHg
-WeatherAtmosphericPressurePoint : WeatherNumberPoint {
-  atmospheric
-  pressure
-  unit: Unit <quantity:"pressure"> "inHg"
-}
-
-// Weather cloudiness as percentage
-WeatherCloudagePoint : WeatherNumberPoint {
+// Sensor for cloudiness as percentage of sky covered
+CloudageSensor : NumberPoint & SensorPoint {
   cloudage
+  pointQuantity: Cloudage
   unit: Unit <invariant> "%"
 }
 
-// Weather fallen atmospheric water vapor in mm or in
-WeatherPrecipitationPoint : WeatherNumberPoint {
+// Sensor for fallen atmospheric water vapor
+PrecipitationSensor : NumberPoint & SensorPoint {
   precipitation
+  pointQuantity: Precipitation
   unit: Unit <quantity:"length"> "in"
 }
 
-// Weather solar power received per unit area
-WeatherSolarIrradiancePoint : WeatherNumberPoint {
-  solar
-  irradiance
-  unit: Unit <quantity:"powerPerArea"> "W/m²"
+// Sensor for distance at which light can be discerned
+VisibilitySensor : NumberPoint & SensorPoint {
+  visibility
+  pointQuantity: Visibility
+  unit: Unit <quantity:"length"> "mile"
 }
 
-// Weather wind speed in km/h or mph
-WeatherWindSpeedPoint : WeatherNumberPoint {
+// Sensor for weather condition such as clear, cloudy, rain, etc
+WeatherCondSensor : EnumPoint & SensorPoint {
+  weatherCond
+  pointQuantity: WeatherCond
+  enum: Obj <val:WeatherCondEnum>
+}
+
+// Boolean sensor that is true between sunrise and sunset
+DaytimeSensor : BoolPoint & SensorPoint {
+  daytime
+  pointQuantity: Daytime
+  enum: Obj <val:WeatherDaytimeEnum>
+}
+
+//////////////////////////////////////////////////////////////////////////
+// Wind
+//////////////////////////////////////////////////////////////////////////
+
+// Sensor for wind speed
+WindSpeedSensor : NumberPoint & SensorPoint {
   wind
   speed
+  pointQuantity: WindSpeed
+  pointSubject: Wind
   unit: Unit <quantity:"velocity"> "mph"
 }
 
-// Weather direction that wind originates in degrees
-WeatherWindDirectionPoint : WeatherNumberPoint {
+// Sensor for direction that wind originates
+WindDirectionSensor : NumberPoint & SensorPoint {
   wind
   direction
+  pointQuantity: WindDirection
+  pointSubject: Wind
   unit: Unit <invariant> "deg"
 }
 
-// Weather visibility at which light can be discerned in km or mile
-WeatherVisibilityPoint : WeatherNumberPoint {
-  visibility
-  unit: Unit <quantity:"length"> "mile"
+//////////////////////////////////////////////////////////////////////////
+// Solar
+//////////////////////////////////////////////////////////////////////////
+
+// Sensor for solar power received per unit area
+SolarIrradianceSensor : NumberPoint & SensorPoint {
+  solar
+  irradiance
+  pointQuantity: SolarIrradiance
+  pointSubject: Solar
+  unit: Unit <quantity:"powerPerArea"> "W/m²"
 }
 

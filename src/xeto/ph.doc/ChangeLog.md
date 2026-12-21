@@ -12,6 +12,18 @@ license:    Licensed under the Academic Free License version 3.0
 - Timezone database update to 2025c
 - Remove op and filetype instances
 - Remove Weather from Phenomenon; weather points use the phenomenon they measure
+- Replace Weather*Point specs with general sensor specs; a weather point is a
+  sensor such as AtmosphericAirTempSensor with a weatherStationRef
+- Remove the weather tag and WeatherPoint spec; weatherStationRef, now
+  declared on Point, identifies a weather point
+- The atmospheric marker locates air in the open atmosphere; remove the
+  AtmosphericPressure quantity (atmospheric air pressure is Pressure)
+- Remove barometric tag, unused since 4.0 renamed it to atmospheric
+- AirPressureSensor and AirPressureSp are abstract; use DuctAirPressure*,
+  ZoneAirPressure*, or AtmosphericAirPressureSensor
+- Air, water, steam, and refrigerant points declare pointSubject Air,
+  Water, Steam, or Refrig rather than inheriting Fluid; natural gas points,
+  which are sugar, still select NaturalGas through the Fluid choice
 
 **Version 4.0.0 (7 Jul 2024)**
 - Final 4.0 defs based release

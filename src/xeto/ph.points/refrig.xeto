@@ -13,12 +13,14 @@
 // Sensor for mass flow of refrigerant
 RefrigMassFlowSensor : FluidMassFlowSensor {
   refrig
+  pointSubject: Refrig
   unit: Unit "lb/min"
 }
 
 // Setpoint for mass flow of refrigerant
 RefrigMassFlowSp : FluidMassFlowSp {
   refrig
+  pointSubject: Refrig
   unit: Unit "lb/min"
 }
 
@@ -29,12 +31,14 @@ RefrigMassFlowSp : FluidMassFlowSp {
 // Sensor for refrigerant pressure
 RefrigPressureSensor : FluidPressureSensor {
   refrig
+  pointSubject: Refrig
   unit: Unit "psi"
 }
 
 // Setpoint for refrigerant pressure
 RefrigPressureSp : FluidPressureSp {
   refrig
+  pointSubject: Refrig
   unit: Unit "psi"
 }
 
@@ -43,7 +47,13 @@ RefrigPressureSp : FluidPressureSp {
 //////////////////////////////////////////////////////////////////////////
 
 // Sensor for refrigerant temperature
-RefrigTempSensor : FluidTempSensor { refrig }
+RefrigTempSensor : FluidTempSensor {
+  refrig
+  pointSubject: Refrig
+}
 
 // Setpoint for refrigerant temperature
-RefrigTempSp : FluidTempSp { refrig }
+RefrigTempSp : FluidTempSp {
+  refrig
+  pointSubject: Refrig
+}

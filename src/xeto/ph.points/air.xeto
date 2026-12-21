@@ -13,12 +13,14 @@
 // Sensor for volumetric air flow
 AirFlowSensor : FluidVolumetricFlowSensor {
   air
+  pointSubject: Air
   unit: Unit "cfm"
 }
 
 // Setpoint for volumetric air flow
 AirFlowSp : FluidVolumetricFlowSp {
   air
+  pointSubject: Air
   unit: Unit "cfm"
 }
 
@@ -38,28 +40,48 @@ DuctAirFlowSp : AirFlowSp {
 // Pressure
 //////////////////////////////////////////////////////////////////////////
 
-// Sensor for static air pressure
-AirPressureSensor : FluidPressureSensor {
+// Sensor for air pressure
+AirPressureSensor : FluidPressureSensor <abstract> {
   air
-  unit: Unit "inH₂O"
+  pointSubject: Air
 }
 
-// Setpoint for static air pressure
-AirPressureSp : FluidPressureSp {
+// Setpoint for air pressure
+AirPressureSp : FluidPressureSp <abstract> {
   air
-  unit: Unit "inH₂O"
+  pointSubject: Air
 }
 
 // Sensor for static air pressure in a duct
 DuctAirPressureSensor : AirPressureSensor {
   ductSection: DuctSection
   ductDeck: DuctDeck?
+  unit: Unit "inH₂O"
 }
 
 // Setpoint for static air pressure in a duct
 DuctAirPressureSp : AirPressureSp {
   ductSection: DuctSection
   ductDeck: DuctDeck?
+  unit: Unit "inH₂O"
+}
+
+// Sensor for static air pressure in the zone
+ZoneAirPressureSensor : AirPressureSensor {
+  zone
+  unit: Unit "inH₂O"
+}
+
+// Setpoint for static air pressure in the zone
+ZoneAirPressureSp : AirPressureSp {
+  zone
+  unit: Unit "inH₂O"
+}
+
+// Sensor for barometric pressure of the atmosphere
+AtmosphericAirPressureSensor : AirPressureSensor {
+  atmospheric
+  unit: Unit "inHg"
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -67,10 +89,16 @@ DuctAirPressureSp : AirPressureSp {
 //////////////////////////////////////////////////////////////////////////
 
 // Sensor for drybulb air temperature
-AirTempSensor : FluidTempSensor { air }
+AirTempSensor : FluidTempSensor {
+  air
+  pointSubject: Air
+}
 
 // Setpoint for drybulb air temperature
-AirTempSp : FluidTempSp { air }
+AirTempSp : FluidTempSp {
+  air
+  pointSubject: Air
+}
 
 // Sensor for drybulb air temperature in a duct
 DuctAirTempSensor : AirTempSensor {
@@ -93,6 +121,9 @@ ZoneAirTempSp : AirTempSp { zone }
 // Sensor for air temperature inside an enclosure
 EnclosureAirTempSensor : AirTempSensor { enclosure }
 
+// Sensor for drybulb air temperature of the atmosphere
+AtmosphericAirTempSensor : AirTempSensor { atmospheric }
+
 //////////////////////////////////////////////////////////////////////////
 // Humidity
 //////////////////////////////////////////////////////////////////////////
@@ -102,6 +133,7 @@ AirHumidityPoint : NumberPoint <abstract> {
   air
   humidity
   pointQuantity: Humidity
+  pointSubject: Air
   unit: Unit <invariant> "%RH"
 }
 
@@ -128,4 +160,72 @@ ZoneAirHumiditySensor : AirHumiditySensor { zone }
 
 // Setpoint for relative humidity in the zone
 ZoneAirHumiditySp : AirHumiditySp { zone }
+
+// Sensor for relative humidity of the atmosphere
+AtmosphericAirHumiditySensor : AirHumiditySensor { atmospheric }
+
+//////////////////////////////////////////////////////////////////////////
+// Dew Point
+//////////////////////////////////////////////////////////////////////////
+
+// Sensor for air dew point; temperature at which water vapor will form dew
+AirDewPointSensor : NumberPoint & SensorPoint <abstract> {
+  air
+  dewPoint
+  pointQuantity: DewPoint
+  pointSubject: Air
+  unit: Unit <quantity:"temperature"> "°F"
+}
+
+// Sensor for dew point of the atmosphere
+AtmosphericAirDewPointSensor : AirDewPointSensor { atmospheric }
+
+//////////////////////////////////////////////////////////////////////////
+// Wet Bulb
+//////////////////////////////////////////////////////////////////////////
+
+// Sensor for wet bulb air temperature
+AirWetBulbSensor : NumberPoint & SensorPoint <abstract> {
+  air
+  wetBulb
+  pointQuantity: WetBulb
+  pointSubject: Air
+  unit: Unit <quantity:"temperature"> "°F"
+}
+
+// Sensor for wet bulb temperature of the atmosphere
+AtmosphericAirWetBulbSensor : AirWetBulbSensor { atmospheric }
+
+//////////////////////////////////////////////////////////////////////////
+// Feels Like
+//////////////////////////////////////////////////////////////////////////
+
+// Sensor for apparent air temperature considering humidity, wind
+// chill, and heat index
+AirFeelsLikeSensor : NumberPoint & SensorPoint <abstract> {
+  air
+  feelsLike
+  pointQuantity: FeelsLike
+  pointSubject: Air
+  unit: Unit <quantity:"temperature"> "°F"
+}
+
+// Sensor for apparent temperature of the atmosphere
+AtmosphericAirFeelsLikeSensor : AirFeelsLikeSensor { atmospheric }
+
+//////////////////////////////////////////////////////////////////////////
+// Enthalpy
+//////////////////////////////////////////////////////////////////////////
+
+// Sensor for air enthalpy; sum of heat energy in the dry air and water vapor
+AirEnthalpySensor : NumberPoint & SensorPoint <abstract> {
+  air
+  enthalpy
+  pointQuantity: Enthalpy
+  pointSubject: Air
+  unit: Unit <quantity:"specificEnthalpy"> "BTU/lb"
+}
+
+// Sensor for enthalpy of the atmosphere
+AtmosphericAirEnthalpySensor : AirEnthalpySensor { atmospheric }
 
