@@ -6,59 +6,48 @@
 //   16 Apr 2025 Rick Jennings  Creation
 //
 
+//////////////////////////////////////////////////////////////////////////
+// Current
+//////////////////////////////////////////////////////////////////////////
+
 // Current attribute for the asset
-ElecCurrentAttr : NumberAttr <abstract> { elec, current }
+ElecCurrentAttr : NumberAttr <abstract> {
+  elec
+  current
+  val: Number <quantity:"electricCurrent">
+}
 
 // AC current attribute for the asset
 ElecAcCurrentAttr : ElecCurrentAttr <abstract> { ac }
 
-// AC current rating of the asset
-ElecAcRatedCurrentAttr : ElecAcCurrentAttr <abstract> { rated }
+// AC current rating of the asset: the nameplate current the asset is
+// designed to carry in normal operation. Called the rated current or
+// ampere rating; specific equipment may define its own, such as motor
+// full-load current or HVAC rated-load current.
+ElecAcCurrentRatingAttr : ElecAcCurrentAttr { rated }
 
-// Continuous AC current capacity rating of the asset (80% or 100% - for circuit breakers)
-ElecAcRatedContinuousCapacityCurrentAttr : ElecAcRatedCurrentAttr { currentContinuousCapacity }
-
-// Continuous AC current rating of the asset (for circuit breakers)
-ElecAcRatedContinuousCurrentAttr : ElecAcRatedCurrentAttr <abstract> { currentContinuous }
-
-// Max continuous AC current rating of the asset (for circuit breakers)
-ElecAcRatedMaxContinuousCurrentAttr : ElecAcRatedContinuousCurrentAttr { max }
-
-// AC current input rating of the asset
-ElecAcRatedInputCurrentAttr : ElecAcRatedCurrentAttr <abstract> { input }
-
-// Maximum AC current input rating of the asset
-ElecAcRatedInputMaxCurrentAttr : ElecAcRatedInputCurrentAttr { max }
+//////////////////////////////////////////////////////////////////////////
+// Voltage
+//////////////////////////////////////////////////////////////////////////
 
 // Voltage attribute for the asset
-ElecVoltAttr : NumberAttr <abstract> { elec, volt }
+ElecVoltageAttr : NumberAttr <abstract> {
+  elec
+  voltage
+  val: Number <quantity:"electricPotential">
+}
 
 // AC voltage attribute for the asset
-ElecAcVoltAttr : ElecVoltAttr <abstract> { ac }
+ElecAcVoltageAttr : ElecVoltageAttr <abstract> { ac }
 
-// AC voltage rating of the asset
-ElecAcRatedVoltAttr : ElecAcVoltAttr <abstract> { rated }
+// AC voltage rating of the asset: the nameplate voltage the asset is
+// designed to operate at. Called the rated voltage or voltage rating.
+ElecAcVoltageRatingAttr : ElecAcVoltageAttr { rated }
 
-// AC voltage input rating of the asset
-ElecAcRatedInputVoltAttr : ElecAcRatedVoltAttr <abstract> { input }
+// Line-to-line AC voltage rating of the asset, such as the 480V of a
+// 480Y/277V rating
+ElecAcLineToLineVoltageRatingAttr : ElecAcVoltageRatingAttr { elecLineToLine }
 
-// Nominal AC voltage input rating of the asset
-ElecAcRatedInputNominalVoltAttr : ElecAcRatedInputVoltAttr <abstract> { nominal }
-
-// Nominal line-to-line AC voltage input rating of the asset
-ElecAcRatedInputLineToLineNominalVoltAttr : ElecAcRatedInputNominalVoltAttr { voltLineToLine }
-
-// Nominal line-to-neutral AC voltage input rating of the asset
-ElecAcRatedInputLineToNeutralNominalVoltAttr : ElecAcRatedInputNominalVoltAttr { voltLineToNeutral }
-
-// Minimum AC voltage input rating of the asset
-ElecAcRatedInputMinVoltAttr : ElecAcRatedInputVoltAttr <abstract> { min }
-
-// Minimum line-to-line AC voltage input rating of the asset
-ElecAcRatedInputLineToLineMinVoltAttr : ElecAcRatedInputMinVoltAttr { voltLineToLine }
-
-// Maximum AC voltage input rating of the asset
-ElecAcRatedInputMaxVoltAttr : ElecAcRatedInputVoltAttr <abstract> { max }
-
-// Maximum line-to-line AC voltage input rating of the asset
-ElecAcRatedInputLineToLineMaxVoltAttr : ElecAcRatedInputMaxVoltAttr { voltLineToLine }
+// Line-to-neutral AC voltage rating of the asset, such as the 277V of a
+// 480Y/277V rating
+ElecAcLineToNeutralVoltageRatingAttr : ElecAcVoltageRatingAttr { elecLineToNeutral }

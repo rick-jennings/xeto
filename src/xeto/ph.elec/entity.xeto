@@ -60,9 +60,21 @@
   // lines.
   *elecLineAvg: Marker
 
+  // Between two lines of an AC electric power system, without naming a
+  // specific pair. Used for ratings and nominal values that apply to every
+  // line pair, such as the 480V of a 480Y/277V system. Values between a
+  // specific pair of lines use elecL1L2, elecL2L3, or elecL3L1.
+  *elecLineToLine: Marker
+
   // Average of the L1-L2, L2-L3, and L3-L1 values of a three-phase AC
   // electric power system.
   *elecLineToLineAvg: Marker
+
+  // Between a line and the neutral of an AC electric power system, without
+  // naming a specific line. Used for ratings and nominal values that apply
+  // to every line, such as the 277V of a 480Y/277V system. Values on a
+  // specific line use elecL1, elecL2, or elecL3.
+  *elecLineToNeutral: Marker
 
   // Odd Total Harmonic Distortion (Odd THD). THD computed from only the odd
   // harmonics. These dominate in typical nonlinear loads such as drives and

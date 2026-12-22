@@ -1,0 +1,26 @@
+//
+// Copyright (c) 2026, Project-Haystack
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   22 Dec 2026 Rick Jennings  Creation
+//
+
+// Ampere rating of an overcurrent protective device (fuse or circuit breaker)
+OcpdAmpereRatingAttr : ElecAcCurrentRatingAttr { ocpd, ocpdAmpere }
+
+// Interrupting rating of an overcurrent protective device (fuse or circuit
+// breaker), also called breaking capacity. Typically expressed in kA.
+OcpdInterruptingRatingAttr : ElecAcCurrentAttr { rated, ocpd, ocpdInterrupting }
+
+// Continuous rating of an OCPD per the US National Electrical Code (NEC)
+// and Canadian Electrical Code (CEC), as a percent of its ampere rating
+OcpdNecContinuousRatingEnum : Enum {
+  rated80  <key:"80%">   // Standard rated: continuous load limited to 80% of ampere rating
+  rated100 <key:"100%">  // 100% rated: assembly listed for continuous load at full ampere rating
+}
+
+// Continuous rating of an overcurrent protective device per the US National
+// Electrical Code (NEC) and Canadian Electrical Code (CEC). Not applicable
+// to IEC devices; omit for IEC installations.
+OcpdNecContinuousRatingAttr : EnumAttr { elec, rated, ocpd, ocpdNecContinuous, val: OcpdNecContinuousRatingEnum }

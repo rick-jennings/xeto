@@ -1,0 +1,40 @@
+//
+// Copyright (c) 2026, Project-Haystack
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   22 Dec 2026  Rick Jennings  Creation
+//
+
++PhEntity {
+
+  // Overcurrent Protective Device (OCPD). Device such as a circuit breaker
+  // or fuse that opens a circuit when current exceeds a set level for a
+  // set time, protecting conductors and equipment from overload and
+  // short-circuit damage.
+  *ocpd: Marker
+
+  // Ampere rating of an OCPD: the current a fuse or circuit breaker is
+  // rated to carry, above which it opens the circuit per its time-current
+  // curve. Equivalent to the IEC rated current (In). For breakers, distinct
+  // from the frame rating.
+  *ocpdAmpere: Marker
+
+  // Interrupting rating of an OCPD: the highest fault current, in RMS
+  // symmetrical amperes, that the device can safely interrupt at its rated
+  // voltage (NEC 110.9, UL 489, UL 248). Equivalent to the IEC rated
+  // ultimate short-circuit breaking capacity (Icu) for circuit breakers and
+  // the rated breaking capacity for fuses.
+  *ocpdInterrupting: Marker
+
+  // Continuous rating of an OCPD under the US National Electrical Code (NEC)
+  // 210.20(A) and the equivalent Canadian Electrical Code (CEC) Rule 8-104.
+  // The share of its ampere rating that the device may carry as continuous
+  // load (3 hours or more): 80% unless the assembly, including the OCPD, is
+  // listed for 100% operation. Not applicable to IEC devices, which are rated
+  // for continuous operation at their rated current (In); omit for IEC
+  // installations.
+  *ocpdNecContinuous: Marker
+
+}
+
