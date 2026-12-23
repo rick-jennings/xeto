@@ -1,0 +1,15 @@
+//
+// Copyright (c) 2026, Project-Haystack
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   23 Dec 2026 Rick Jennings  Creation
+//
+
+// Electrical system configuration. Equipment, circuits, and meters in the
+// system reference it with systemRef, so the configuration is defined once
+// per system.
+
++ElecSystem {
+  elecSystemConfig: ElecSystemConfig?   // AC configuration of the system, such as wye or delta
+}

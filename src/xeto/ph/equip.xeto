@@ -24,7 +24,6 @@ Equip: PhEntity <abstract> {
 // See [ph.doc::Meters] chapter.
 AcElecMeter: ElecMeter {
   ac
-  phaseCount: PhaseCount?
 }
 
 // An AC EVSE port delivers [ph::PhEntity.ac] electricity to a single EV charging inlet
@@ -402,7 +401,6 @@ Meter: Equip {
 // See [ph.doc::Motors] chapter.
 Motor: ElecEquip <abstract> {
   motor
-  phaseCount: PhaseCount?
 }
 
 // An AC motor converts AC electrical energy into mechanical

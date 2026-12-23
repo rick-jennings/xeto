@@ -1,0 +1,17 @@
+//
+// Copyright (c) 2026, Project-Haystack
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   23 Dec 2026 Rick Jennings  Creation
+//
+
+// Conductors of the AC electric power system that equipment connects to.
+
++AcElecMeter {
+  elecConnection: ElecConnection?   // Conductors the meter measures, such as all three line conductors and the neutral
+}
+
++AcMotor {
+  elecConnection: ElecConnection?   // Conductors the motor connects to, such as all three line conductors
+}

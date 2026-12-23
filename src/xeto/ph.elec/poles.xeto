@@ -1,0 +1,34 @@
+//
+// Copyright (c) 2026, Project-Haystack
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   23 Dec 2026 Rick Jennings  Creation
+//
+
+// Number of poles of an AC switching device, such as a circuit breaker,
+// fused switch-disconnector, transfer switch, or disconnect switch. A pole
+// is a conducting path the device opens and closes, with one conductor
+// through each. A neutral pole counts like any other, so an IEC 1P+N device
+// has 2 poles and a 3P+N device has 4.
+//
+// When the device serves one circuit and every pole is in use, the
+// circuit's [ph.elec::ElecConnection] tells which conductors the poles are
+// on. Each line conductor takes one pole. If the device has one more pole
+// than the circuit has line conductors, the extra pole is on the neutral
+// conductor. For example, on an L1-L2-L3-N circuit, a 3-pole device switches
+// only the line conductors, and a 4-pole device also switches the neutral
+// conductor. A device may also leave a pole unused, such as a 3-pole breaker
+// on a single-phase circuit. The pole count alone then does not show which
+// conductors are switched.
+//
+// Under the US National Electrical Code (NEC) and Canadian Electrical Code
+// (CEC) breakers rarely switch the neutral, so their pole count usually
+// equals the number of line conductors; IEC devices commonly switch the
+// neutral.
+ElecAcPoleCountAttr : IntAttr {
+  elec
+  ac
+  elecPoleCount
+  val: Int <minVal: 1, maxVal: 4>
+}

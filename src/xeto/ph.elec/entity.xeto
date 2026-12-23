@@ -8,10 +8,23 @@
 
 +PhEntity {
 
+  // Voltage at which a voltage-dependent rating applies, such as the 480V of
+  // an interrupting rating of 18kA at 480V. Recorded alongside the rating's
+  // value on its attr.
+  *atVoltage: Number <quantity:"electricPotential">
+
+  // Corner-grounded delta. A three-phase delta source with one line
+  // grounded and no neutral.
+  *elecCornerGrounded: Marker
+
   // Crest Factor. Ratio of a waveform's peak value to its RMS value. A clean
   // sine wave reads about 1.4; values that differ indicate waveform distortion
   // that can stress equipment.
   *elecCrestFactor: Marker
+
+  // Delta. A three-phase source with its phases connected end to end and no
+  // common point.
+  *elecDelta: Marker
 
   // Even Total Harmonic Distortion (Even THD). THD computed from only the
   // even harmonics. Even harmonics can indicate asymmetry between the
@@ -24,6 +37,12 @@
   // order of 1 is the fundamental (60Hz), 3 is the third harmonic (180Hz),
   // and 5 is the fifth harmonic (300Hz).
   *elecHarmonicOrder: Int <minVal: 2>
+
+  // High-leg delta, also called wild-leg or four-wire delta. A three-phase
+  // delta source with one winding center-tapped and grounded to provide a
+  // neutral, leaving one line at a higher voltage to the neutral than the
+  // other two.
+  *elecHighLeg: Marker
 
   // Individual Harmonic Distortion (IHD). Magnitude of a single harmonic
   // as a percentage of the fundamental. Used to find which harmonic orders
@@ -46,19 +65,36 @@
   // Line 3 (L3) of an AC electric power system.
   *elecL3: Marker
 
-  // Between line 1 (L1) and line 2 (L2) of an AC electric power system.
+  // Line 1 (L1) and line 2 (L2) of an AC electric power system.
   *elecL1L2: Marker
 
-  // Between line 2 (L2) and line 3 (L3) of an AC electric power system.
+  // Line 2 (L2) and line 3 (L3) of an AC electric power system.
   *elecL2L3: Marker
 
-  // Between line 3 (L3) and line 1 (L1) of an AC electric power system.
+  // Line 3 (L3) and line 1 (L1) of an AC electric power system.
   *elecL3L1: Marker
+
+  // A single line conductor of an AC electric power system, without naming
+  // a specific line. For voltage, the value is between the line and the
+  // neutral. Applied where the line is not known or every line is meant,
+  // such as a line-to-neutral voltage rating, a point with an
+  // [ph.elec::ElecLine] location, or an
+  // [ph.elec::ElecLineToNeutralConnection] in a product template. A specific
+  // line uses elecL1, elecL2, or elecL3.
+  *elecLine: Marker
 
   // Average of the L1, L2, and L3 values of a three-phase AC electric power
   // system, or the L1 and L2 values of an AC electric power system with two
   // lines.
   *elecLineAvg: Marker
+
+  // Two line conductors of an AC electric power system, without naming a
+  // specific pair. Applied where every pair is meant or the pair is not
+  // known, such as a line-to-line voltage rating, or a point with an
+  // [ph.elec::ElecLineToLine] location or an
+  // [ph.elec::ElecLineToLineConnection] in a product template. A specific
+  // pair uses elecL1L2, elecL2L3, or elecL3L1.
+  *elecLineToLine: Marker
 
   // Average of the L1-L2, L2-L3, and L3-L1 values of a three-phase AC
   // electric power system.
@@ -97,6 +133,11 @@
   // factor to help avoid misinterpretation of data.
   *elecPfTrue: Marker
 
+  // Number of poles of an electrical switching device, such as a circuit
+  // breaker, transfer switch, or disconnect switch. Each pole is a
+  // conducting path the device opens and closes.
+  *elecPoleCount: Marker
+
   // Total Harmonic Distortion (THD). Combined magnitude of all harmonics as
   // a percentage of the fundamental. The primary overall indicator of
   // waveform distortion and power quality.
@@ -106,4 +147,73 @@
   // components of a waveform to its RMS value. Estimates the potential for
   // interference with nearby communication circuits.
   *elecThff: Marker
+
+  // Wye, also called star. A three-phase source with each phase connected to
+  // a common point, which is usually grounded and distributed as the
+  // neutral.
+  *elecWye: Marker
+
+  // The elec prefix above marks generic terms (lines, THD, power factor)
+  // that would be ambiguous as bare tags. Equipment nouns that are
+  // inherently electrical, such as ups, vfd, and evse in ph, go unprefixed;
+  // ocpd follows them, and its rating markers group under it as evse
+  // markers group under evse.
+
+  // Overcurrent Protective Device (OCPD). Device such as a circuit breaker
+  // or fuse that opens a circuit when current exceeds a set level for a
+  // set time, protecting conductors and equipment from overload and
+  // short-circuit damage.
+  *ocpd: Marker
+
+  // Ampere rating of an OCPD: the current the device carries without
+  // opening. Above it, the device opens according to its time-current curve;
+  // inverse-time breakers and fuses carry moderate overloads for extended
+  // periods before opening. For a fuse or a fixed-trip breaker, this is its
+  // nameplate rating, equivalent to the IEC rated current (In). For a breaker
+  // with an adjustable long-time trip, it is the long-time pickup setting in
+  // use, also called the trip setting, equivalent to the IEC long-time current
+  // setting (Ir). Distinct from the frame rating (ocpdFrame) and, for
+  // breakers, the instantaneous trip current.
+  *ocpdAmpere: Marker
+
+  // Frame rating of an OCPD: the highest ampere rating of any trip unit or
+  // fuse the device accepts. For a circuit breaker, its frame rating,
+  // equivalent to the IEC rated current of the frame size (Inm). For a fuse,
+  // the rating of its fuse holder, fuse block, or fusible switch, equivalent
+  // to the IEC rated current of the fuse-base.
+  *ocpdFrame: Marker
+
+  // Interrupting rating of an OCPD: the highest fault current, in RMS
+  // symmetrical amperes, that the device can safely interrupt at a stated
+  // voltage (NEC 110.9, UL 489, UL 248). Equivalent to the IEC rated
+  // ultimate short-circuit breaking capacity (Icu) for circuit breakers and
+  // the rated breaking capacity for fuses.
+  *ocpdInterrupting: Marker
+
+  // Continuous rating of an OCPD under the US National Electrical Code (NEC)
+  // 210.20(A) for branch circuits, 215.3 for feeders, and 230.42(A) for
+  // services, and the equivalent Canadian Electrical Code (CEC) Rule 8-104.
+  // The share of its ampere rating that the device may carry as continuous
+  // load (3 hours or more): 80% unless the assembly, including the OCPD, is
+  // listed for 100% operation. Not applicable to IEC devices, which are rated
+  // for continuous operation at their rated current (In); omit for IEC
+  // installations.
+  *ocpdNecContinuous: Marker
+
+  // Single-phase AC electricity. Power is provided by a single AC voltage
+  // source with one line conductor and the neutral conductor.
+  *singlePhase: Marker
+
+  // Split-phase AC electricity. Power is provided by a single AC voltage
+  // source with two line conductors, 180 degrees apart, and the neutral
+  // conductor, such as 120/240V. Despite having two line conductors,
+  // split-phase is a single-phase system.
+  *splitPhase: Marker
+
+  // Three-phase AC electricity. Power is provided by three AC voltage
+  // sources, each 120 degrees apart, on three line conductors. The source
+  // may be connected in wye ([ph.elec::PhEntity.elecWye]), usually with the
+  // neutral conductor, or in delta ([ph.elec::PhEntity.elecDelta]), usually
+  // without it.
+  *threePhase: Marker
 }

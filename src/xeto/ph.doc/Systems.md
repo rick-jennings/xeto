@@ -119,3 +119,99 @@ Here are examples of a properly tagged system and member equipment:
     equipRef: @cwPlant
     condenserWaterRef: @cwPlant
 
+
+# Electrical Systems
+An [ph::ElecSystem] groups the equipment, circuits, and meters supplied by
+one AC electric power system, such as the 480Y/277V distribution of a
+building. The system's configuration is defined once, on the system, with
+the markers of a [ph.elec::ElecSystemConfig] choice. Members reference the
+system with `systemRef` instead of repeating the configuration. The
+system's nominal voltage is recorded once on the system too, with the
+[ph.elec::ElecAcLineToLineVoltageDesignAttr] and
+[ph.elec::ElecAcLineToNeutralVoltageDesignAttr] attributes.
+
+Each member describes the conductors it connects to with the markers of an
+[ph.elec::ElecConnection] choice. Read together, the system configuration
+and the connection describe how the member is supplied. For example, a
+motor with an [ph.elec::ElecThreePhaseConnection] in a 480Y/277V wye
+system is a 480V three-phase load.
+
+A transformer starts a new electrical system with its own configuration.
+Model the system it supplies as a separate system, not as a sub-system
+with `systemRef` to the upstream system. A sub-system's members also belong
+to the referenced system, which would give them two configurations. Use
+`elecRef` to show which equipment feeds which.
+
+The two systems below are written as Xeto instances to show their design
+voltage attributes. The `elec` and `system` markers are implied by
+[ph::ElecSystem].
+
+```xeto
+// 480Y/277V electrical system
+@elec480Sys: ElecSystem {
+  dis: "480Y/277V Electrical System"
+  threePhase
+  elecWye
+  siteRef: @site
+  attrs: {
+    ElecAcLineToLineVoltageDesignAttr { val: 480V }
+    ElecAcLineToNeutralVoltageDesignAttr { val: 277V }
+  }
+}
+
+// 208Y/120V electrical system, supplied by a transformer
+@elec208Sys: ElecSystem {
+  dis: "208Y/120V Electrical System"
+  threePhase
+  elecWye
+  siteRef: @site
+  attrs: {
+    ElecAcLineToLineVoltageDesignAttr { val: 208V }
+    ElecAcLineToNeutralVoltageDesignAttr { val: 120V }
+  }
+}
+```
+
+Members of the systems:
+
+    //main meter, measuring all three line conductors and the neutral
+    id: @mainMeter
+    dis: "Main Meter"
+    ac
+    elec
+    meter
+    siteMeter
+    equip
+    siteRef: @site
+    systemRef: @elec480Sys
+    threePhase
+    neutral
+
+
+    //chilled water pump motor, three-phase 480V,
+    //co-membership in the chilled water and electrical systems
+    id: @chwpMotor
+    dis: "Chilled Water Pump Motor ##"
+    chilled
+    water
+    pump
+    ac
+    motor
+    equip
+    siteRef: @site
+    systemRef: [@chwSys, @elec480Sys]
+    threePhase
+
+
+    //exhaust fan motor, single-phase 208V between L1 and L2
+    id: @efMotor
+    dis: "Exhaust Fan Motor ##"
+    exhaust
+    fan
+    ac
+    motor
+    equip
+    siteRef: @site
+    systemRef: @elec208Sys
+    elecLineToLine
+    elecL1L2

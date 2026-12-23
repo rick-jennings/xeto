@@ -289,17 +289,23 @@ Haystack recommends normalizing AC RMS current points as follows:
 ## Locations for AC Electrical Points
 
 The location of an `ac` electrical point, whether a sensor measurement or a
-setpoint, is qualified by the [ph.elec::ElecLocation] choice. Exactly one of
-its marker tags is applied to the point entity.
+setpoint, is qualified by the [ph.elec::ElecLocation] choice. The marker
+tags of exactly one of its options are applied to the point entity.
 
 Single line locations ([ph.elec::ElecLine]), which also describe
-line-to-neutral voltage measurements:
+line-to-neutral voltage measurements. Each is applied with the
+[ph.elec::PhEntity.elecLine] marker, such as `elecLine elecL1`.
+`elecLine` alone is applied when the line is not known, such as in a
+product template:
 
   - [ph.elec::PhEntity.elecL1]: line 1 ("L1")
   - [ph.elec::PhEntity.elecL2]: line 2 ("L2")
   - [ph.elec::PhEntity.elecL3]: line 3 ("L3")
 
-Line-to-line locations ([ph.elec::ElecLineToLine]):
+Line-to-line locations ([ph.elec::ElecLineToLine]). Each is applied with
+the [ph.elec::PhEntity.elecLineToLine] marker, such as
+`elecLineToLine elecL1L2`. `elecLineToLine` alone is applied when the pair
+is not known:
 
   - [ph.elec::PhEntity.elecL1L2]: between line 1 and line 2 ("L1-L2")
   - [ph.elec::PhEntity.elecL2L3]: between line 2 and line 3 ("L2-L3")
@@ -326,7 +332,7 @@ available in a split-phase system).
 The `total` tag takes precedence when applicable to allow for common queries
 between three-phase and split-phase AC electrical systems. For example, in a
 split-phase `ac` electrical system the `total` tag should be applied to a
-point entity instead of `elecL1L2` to indicate the "L1-L2" power value.
+point entity instead of `elecLineToLine elecL1L2` to indicate the "L1-L2" power value.
 
 Note:  The primary quantity `freq` does not have location related tags.
 

@@ -1019,9 +1019,7 @@ PhEntity: Entity <abstract> {
   // Related to data communication networks
   *networking: Marker
 
-  // when applied to a point entity that has the [ph::PhEntity.elec] and [ph::PhEntity.current] tags,
-  // indicates electrical current being measured on an electrical neutral
-  // conductor.
+  // Neutral conductor of an AC electric power system.
   *neutral: Marker
 
   // Duct carries air which by-passes both heating and cooling coils
@@ -1337,10 +1335,6 @@ PhEntity: Entity <abstract> {
   // One single duct
   *singleDuct: Marker
 
-  // Single-phase AC electricity. Power is provided by a
-  // single AC voltage source with a 2-wire connection.
-  *singlePhase: Marker
-
   // Site is a geographic location of the built environment.
   // Typically site maps to one building with its own unique
   // street address.  See [ph.doc::Sites] chapter.
@@ -1385,13 +1379,6 @@ PhEntity: Entity <abstract> {
 
   // Distance per unit time
   *speed: Marker
-
-  // Split-phase AC electricity. Power is provided by a
-  // single AC voltage source with a 3-wire connection, consisting of two hot
-  // wires (phases), separated from each other by a 180-degree phase angle,
-  // and one neutral wire.  Despite having two labeled phases, split-phase AC
-  // electricity is not a true two-phase system.
-  *splitPhase: Marker
 
   // Level of capacity for staged equipment.  Stages are numbered
   // sequentially as integers 1, 2, 3, etc.
@@ -1472,12 +1459,6 @@ PhEntity: Entity <abstract> {
   // temperature drives the control action without an external actuator.
   *thermostatic: Marker
 
-  // Three-phase AC electricity. Power is provided by three AC voltage
-  // sources, each separated from the others by a 120-degree phase angle.
-  // May have a 4-wire connection with a neutral (Wye) or a 3-wire connection
-  // without a neutral (Delta).
-  *threePhase: Marker
-
   // Complete or absolute
   *total: Marker
 
@@ -1486,12 +1467,6 @@ PhEntity: Entity <abstract> {
 
   // Total volatile organic compound (TVOC).
   *tvoc: Marker
-
-  // Two-phase AC electricity. Power is provided by two AC voltage sources,
-  // separated from each other by a 90-degree phase angle. Two-phase systems
-  // are extremely rare in modern buildings; they have been replaced by
-  // modern [ph::PhEntity.threePhase] systems.
-  *twoPhase: Marker
 
   // Timezone identifier from standard [timezone database](doc.xeto::TimeZones)
   *tz: TimeZone

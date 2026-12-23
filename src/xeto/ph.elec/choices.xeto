@@ -11,11 +11,19 @@
 //////////////////////////////////////////////////////////////////////////
 
 // Location within an AC electric power system to which a point's value
-// applies.
+// applies: a single line, a pair of lines, the neutral, the ground, or an
+// aggregate across lines. A point has one location, so the neutral is a
+// location of its own rather than a marker added to a line. For the
+// conductors equipment connects to, see [ph.elec::ElecConnection].
 ElecLocation: Choice
 
-// A single line of an AC electric power system.
-ElecLine: ElecLocation
+// A single line conductor of an AC electric power system. For voltage, the
+// value is between the line and the neutral. The elecLine marker lets this
+// group be selected alone when the line is not known, such as a point on a
+// single-phase line-to-neutral load in a product template. When the line is
+// known, use one of the specific options below, which keep the elecLine
+// marker.
+ElecLine: ElecLocation { elecLine }
 
 // Line 1 (L1) of an AC electric power system.
 ElecL1: ElecLine { elecL1 }
@@ -26,8 +34,12 @@ ElecL2: ElecLine { elecL2 }
 // Line 3 (L3) of an AC electric power system.
 ElecL3: ElecLine { elecL3 }
 
-// Between two lines of an AC electric power system.
-ElecLineToLine: ElecLocation
+// Between two line conductors of an AC electric power system. The
+// elecLineToLine marker lets this group be selected alone when the pair is
+// not known, such as a voltage point on a single-phase line-to-line load in
+// a product template. When the pair is known, use one of the specific
+// options below, which keep the elecLineToLine marker.
+ElecLineToLine: ElecLocation { elecLineToLine }
 
 // Between line 1 (L1) and line 2 (L2) of an AC electric power system.
 ElecL1L2: ElecLineToLine { elecL1L2 }
@@ -58,6 +70,110 @@ ElecGround: ElecLocation { ground }
 
 // Neutral conductor of an AC electric power system.
 ElecNeutral: ElecLocation { neutral }
+
+//////////////////////////////////////////////////////////////////////////
+// ElecConnection
+//////////////////////////////////////////////////////////////////////////
+
+// Conductors of an AC electric power system to which a circuit or its load
+// connects: one, two, or three line conductors (conductors energized in
+// normal operation, other than the neutral; called ungrounded or hot
+// conductors in North America), with or without the neutral. The options
+// are grouped by the number of line conductors. A group may be selected
+// alone when the specific lines are not known, such as in a product
+// template. A connection lists every conductor connected, so it carries the
+// neutral marker along with the line markers. For where a point's value
+// applies, see [ph.elec::ElecLocation].
+ElecConnection: Choice
+
+// Connects to one line conductor and the neutral. The elecLine and neutral
+// markers let this group be selected alone when the line is not known,
+// such as a 277V single-phase load in a product template. When the line is
+// known, use one of the specific options below, which keep the elecLine
+// and neutral markers.
+ElecLineToNeutralConnection: ElecConnection { elecLine, neutral }
+
+// Connects to line 1 (L1) and the neutral.
+ElecL1NConnection: ElecLineToNeutralConnection { elecL1 }
+
+// Connects to line 2 (L2) and the neutral.
+ElecL2NConnection: ElecLineToNeutralConnection { elecL2 }
+
+// Connects to line 3 (L3) and the neutral.
+ElecL3NConnection: ElecLineToNeutralConnection { elecL3 }
+
+// Connects to two line conductors, with or without the neutral. The
+// elecLineToLine marker lets this group be selected alone when the pair is
+// not known, such as a 208V single-phase load in a product template. When
+// the pair is known, use one of the specific options below, which keep the
+// elecLineToLine marker.
+ElecLineToLineConnection: ElecConnection { elecLineToLine }
+
+// Connects to line 1 (L1) and line 2 (L2).
+ElecL1L2Connection: ElecLineToLineConnection { elecL1L2 }
+
+// Connects to line 2 (L2) and line 3 (L3).
+ElecL2L3Connection: ElecLineToLineConnection { elecL2L3 }
+
+// Connects to line 3 (L3) and line 1 (L1).
+ElecL3L1Connection: ElecLineToLineConnection { elecL3L1 }
+
+// Connects to line 1 (L1), line 2 (L2), and the neutral, such as a 120/240V
+// split-phase load.
+ElecL1L2NConnection: ElecL1L2Connection { neutral }
+
+// Connects to line 2 (L2), line 3 (L3), and the neutral.
+ElecL2L3NConnection: ElecL2L3Connection { neutral }
+
+// Connects to line 3 (L3), line 1 (L1), and the neutral.
+ElecL3L1NConnection: ElecL3L1Connection { neutral }
+
+// Connects to all three line conductors (L1, L2, and L3) of a three-phase
+// AC electric power system. A load with this connection is a three-phase
+// load.
+ElecThreePhaseConnection: ElecConnection { threePhase }
+
+// Connects to all three line conductors (L1, L2, and L3) and the neutral.
+ElecThreePhaseNConnection: ElecThreePhaseConnection { neutral }
+
+//////////////////////////////////////////////////////////////////////////
+// ElecSystemConfig
+//////////////////////////////////////////////////////////////////////////
+
+// Configuration of an AC electric power system: the number of phases and,
+// for three-phase systems, how the source is connected. Applied to an
+// [ph::ElecSystem]; equipment, circuits, and meters in the system reference
+// it with [ph::PhEntity.systemRef].
+ElecSystemConfig: Choice
+
+// Single-phase, two-wire: one line conductor and the neutral, such as 120V
+// or 230V.
+ElecSinglePhaseConfig: ElecSystemConfig { singlePhase }
+
+// Split-phase, three-wire: two line conductors 180 degrees apart and the
+// neutral, such as 120/240V.
+ElecSplitPhaseConfig: ElecSystemConfig { splitPhase }
+
+// Three-phase, without naming how the source is connected.
+ElecThreePhaseConfig: ElecSystemConfig { threePhase }
+
+// Three-phase wye (star) source, with each phase connected to a common
+// point that is usually grounded and distributed as the neutral, such as
+// 480Y/277V, 208Y/120V, or 400/230V.
+ElecWyeConfig: ElecThreePhaseConfig { elecWye }
+
+// Three-phase delta source, with the phases connected end to end and no
+// common point, such as 480V or 240V three-wire.
+ElecDeltaConfig: ElecThreePhaseConfig { elecDelta }
+
+// Three-phase delta source with one winding center-tapped and grounded to
+// provide a neutral, such as 240/120V four-wire. One line, the high leg, is
+// at a higher voltage to the neutral than the other two.
+ElecHighLegDeltaConfig: ElecDeltaConfig { elecHighLeg }
+
+// Three-phase delta source with one line grounded and no neutral, such as
+// corner-grounded 480V.
+ElecCornerGroundedDeltaConfig: ElecDeltaConfig { elecCornerGrounded }
 
 //////////////////////////////////////////////////////////////////////////
 // ElecDirection

@@ -1,0 +1,49 @@
+//
+// Copyright (c) 2026, Project-Haystack
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   22 Dec 2026 Rick Jennings  Creation
+//
+
+// AC ampere rating of an overcurrent protective device (fuse or circuit
+// breaker): the current the device carries without opening. For a fuse or a
+// fixed-trip breaker, this is its nameplate rating (IEC In). For a breaker
+// with an adjustable long-time trip, it is the long-time pickup setting in
+// use (IEC Ir), such as 200A for a 250A frame set to 200A.
+OcpdAcAmpereRatingAttr : ElecAcCurrentRatingAttr { ocpd, ocpdAmpere }
+
+// AC frame rating of an overcurrent protective device (fuse or circuit
+// breaker): the highest ampere rating of any trip unit or fuse the device
+// accepts. For a breaker, its frame rating (IEC Inm), such as 250A for a
+// 250A frame set to 200A. For a fuse, the rating of its fuse holder, fuse
+// block, or fusible switch, such as 200A for a 200A fusible switch with 150A
+// fuses.
+OcpdAcFrameRatingAttr : ElecAcCurrentRatingAttr { ocpd, ocpdFrame }
+
+// AC interrupting rating of an overcurrent protective device (fuse or
+// circuit breaker), also called breaking capacity, at the voltage given by
+// atVoltage. A device's interrupting rating varies with voltage, such as
+// 25kA at 240V and 18kA at 480V; a product template may list one attr per
+// voltage, and an installed device records the rating at its applied
+// voltage. For IEC circuit breakers, record the rated ultimate
+// short-circuit breaking capacity (Icu), not the rated service
+// short-circuit breaking capacity (Ics). Typically expressed in kA.
+OcpdAcInterruptingRatingAttr : ElecAcCurrentAttr {
+  rated
+  ocpd
+  ocpdInterrupting
+  atVoltage: Number <quantity:"electricPotential">   // AC voltage the interrupting rating applies at
+}
+
+// Continuous rating of an OCPD per the US National Electrical Code (NEC)
+// and Canadian Electrical Code (CEC), as a percent of its ampere rating
+OcpdNecContinuousRatingEnum : Enum {
+  rated80  <key:"80%">   // Standard rated: continuous load limited to 80% of ampere rating
+  rated100 <key:"100%">  // 100% rated: assembly listed for continuous load at full ampere rating
+}
+
+// Continuous rating of an overcurrent protective device per the US National
+// Electrical Code (NEC) and Canadian Electrical Code (CEC). Not applicable
+// to IEC devices; omit for IEC installations.
+OcpdNecContinuousRatingAttr : EnumAttr { elec, rated, ocpd, ocpdNecContinuous, val: OcpdNecContinuousRatingEnum }
